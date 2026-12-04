@@ -1,0 +1,27 @@
+{
+  "name": "M. Syarifuddin",
+  "shortName": "Syarif",
+  "profession": "Full Stack Developer",
+  "description": "I am a Full-Stack Developer based in Indonesia. I am currently pursuing a Bachelor's Degree in Information Systems at the Faculty of Science and Technology, UIN Sulthan Thaha Saifuddin Jambi. I have a strong passion for technology, particularly in developing applications and websites. I am continuously striving to enhance my programming skills and create innovative, meaningful, and impactful digital solutions.",
+  "photo": "/uploads/profile/1795468327063-15a33b8a961a0883.jpg",
+  "heroImage": "/assets/images/hero.png",
+  "email": "m.syarifuddin131203@gmail.com",
+  "phone": "+62 822 877 329 89",
+  "location": "Jambi, Indonesia",
+  "resume": "https://drive.google.com/file/d/1rZiXl562q7aVyk1kJ2nO85YBAq8ixTiw/view",
+  "social": {
+    "linkedin": "https://www.linkedin.com/in/jigar-sable/",
+    "github": "https://github.com/m-syarifuddin",
+    "twitter": "https://twitter.com/jigar_sable",
+    "telegram": "https://t.me/rifvlpr",
+    "instagram": "https://www.instagram.com/syarifdvlpr",
+    "dev": "https://dev.to/jigarsable"
+  },
+  "roles": [
+    "frontend development",
+    "backend development",
+    "web designing",
+    "android development",
+    "web development"
+  ]
+}

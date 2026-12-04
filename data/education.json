@@ -1,0 +1,24 @@
+[
+  {
+    "id": "edu-1",
+    "institution": "UIN Sulthan Thaha Saifuddin Jambi, Indonesia",
+    "degree": "Bachelor of Information Systems Faculty of Science and Technology",
+    "startYear": "2023",
+    "endYear": "2027",
+    "description": "Pursuing",
+    "image": "/uploads/education/1795532648134-962428ac7e7ba3cd.jpg",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "id": "edu-2",
+    "institution": "Al-Huda Mugomulyo Riau, Indonesia",
+    "degree": "Madrasah Aliyah (MA) | Social Sciences (IPS)",
+    "startYear": "2019",
+    "endYear": "2023",
+    "description": "Completed",
+    "image": "/uploads/education/1795533411377-808a848856d3210c.png",
+    "order": 2,
+    "enabled": true
+  }
+]

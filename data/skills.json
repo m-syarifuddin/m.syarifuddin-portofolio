@@ -1,0 +1,177 @@
+[
+  {
+    "name": "ReactJS",
+    "icon": "https://img.icons8.com/external-tal-revivo-color-tal-revivo/48/000000/external-react-a-javascript-library-for-building-user-interfaces-logo-color-tal-revivo.png",
+    "id": "skill-1",
+    "order": 1,
+    "enabled": true
+  },
+  {
+    "name": "ExpressJS",
+    "icon": "https://img.icons8.com/fluency/48/000000/node-js.png",
+    "id": "skill-2",
+    "order": 2,
+    "enabled": true
+  },
+  {
+    "name": "NodeJS",
+    "icon": "https://img.icons8.com/color/48/000000/nodejs.png",
+    "id": "skill-3",
+    "order": 3,
+    "enabled": true
+  },
+  {
+    "name": "Firebase",
+    "icon": "https://img.icons8.com/color/48/000000/firebase.png",
+    "id": "skill-4",
+    "order": 4,
+    "enabled": true
+  },
+  {
+    "name": "Tailwind CSS",
+    "icon": "https://img.icons8.com/color/48/tailwind_css.png",
+    "id": "skill-5",
+    "order": 5,
+    "enabled": true
+  },
+  {
+    "name": "Bootstrap",
+    "icon": "https://img.icons8.com/color/48/000000/bootstrap.png",
+    "id": "skill-6",
+    "order": 6,
+    "enabled": true
+  },
+  {
+    "name": "HTML5",
+    "icon": "https://img.icons8.com/color/48/000000/html-5--v1.png",
+    "id": "skill-7",
+    "order": 7,
+    "enabled": true
+  },
+  {
+    "name": "CSS3",
+    "icon": "https://img.icons8.com/color/48/000000/css3.png",
+    "id": "skill-8",
+    "order": 8,
+    "enabled": true
+  },
+  {
+    "name": "JavaScript",
+    "icon": "https://img.icons8.com/color/48/000000/javascript--v1.png",
+    "id": "skill-9",
+    "order": 9,
+    "enabled": true
+  },
+  {
+    "name": "Java",
+    "icon": "https://img.icons8.com/color/48/000000/java-coffee-cup-logo--v1.png",
+    "id": "skill-10",
+    "order": 10,
+    "enabled": true
+  },
+  {
+    "name": "Kotlin",
+    "icon": "https://img.icons8.com/color/48/000000/kotlin.png",
+    "id": "skill-11",
+    "order": 11,
+    "enabled": true
+  },
+  {
+    "name": "PHP",
+    "icon": "https://img.icons8.com/offices/48/000000/php-logo.png",
+    "id": "skill-12",
+    "order": 12,
+    "enabled": true
+  },
+  {
+    "name": "Python",
+    "icon": "https://img.icons8.com/color/48/000000/python--v1.png",
+    "id": "skill-13",
+    "order": 13,
+    "enabled": true
+  },
+  {
+    "name": "C++",
+    "icon": "https://img.icons8.com/color/48/000000/c-plus-plus-logo.png",
+    "id": "skill-14",
+    "order": 14,
+    "enabled": true
+  },
+  {
+    "name": "MongoDB",
+    "icon": "https://img.icons8.com/color/48/000000/mongodb.png",
+    "id": "skill-15",
+    "order": 15,
+    "enabled": true
+  },
+  {
+    "name": "MySQL",
+    "icon": "https://img.icons8.com/color/48/000000/mysql-logo.png",
+    "id": "skill-16",
+    "order": 16,
+    "enabled": true
+  },
+  {
+    "name": "Netlify",
+    "icon": "https://img.icons8.com/external-tal-revivo-shadow-tal-revivo/48/000000/external-netlify-a-cloud-computing-company-that-offers-hosting-and-serverless-backend-services-for-static-websites-logo-shadow-tal-revivo.png",
+    "id": "skill-17",
+    "order": 17,
+    "enabled": true
+  },
+  {
+    "name": "jQuery",
+    "icon": "https://img.icons8.com/ios-filled/48/1169ae/jquery.png",
+    "id": "skill-18",
+    "order": 18,
+    "enabled": true
+  },
+  {
+    "name": "Git VCS",
+    "icon": "https://img.icons8.com/color/48/000000/git.png",
+    "id": "skill-19",
+    "order": 19,
+    "enabled": true
+  },
+  {
+    "name": "GitHub",
+    "icon": "https://img.icons8.com/glyph-neue/48/ffffff/github.png",
+    "id": "skill-20",
+    "order": 20,
+    "enabled": true
+  },
+  {
+    "name": "WordPress",
+    "icon": "https://img.icons8.com/color/48/000000/wordpress.png",
+    "id": "skill-21",
+    "order": 21,
+    "enabled": true
+  },
+  {
+    "name": "Flutter",
+    "icon": "https://img.icons8.com/color/48/flutter.png",
+    "id": "skill-22",
+    "order": 22,
+    "enabled": true
+  },
+  {
+    "name": "C#",
+    "icon": "https://img.icons8.com/color/48/c-sharp-logo.png",
+    "id": "skill-23",
+    "order": 23,
+    "enabled": true
+  },
+  {
+    "name": "Laravel",
+    "icon": "https://img.icons8.com/fluency/48/laravel.png",
+    "id": "skill-24",
+    "order": 24,
+    "enabled": true
+  },
+  {
+    "name": "CodeIgniter",
+    "icon": "/uploads/skills/1795535544271-6f43def75c97f78a.png",
+    "id": "skill-25",
+    "order": 25,
+    "enabled": true
+  }
+]

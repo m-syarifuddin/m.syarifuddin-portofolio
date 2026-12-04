@@ -1,0 +1,58 @@
+[
+  {
+    "id": "experience-59b56bd7-4693-4ecc-b5e4-d58717b14f06",
+    "order": 1,
+    "enabled": true,
+    "category": "organization",
+    "company": "HMPS Sistem Informasi Fakultas Sains dan Teknologi",
+    "position": "MEDINFO",
+    "location": "UIN Sulthan Thaha Saifuddin Jambi",
+    "startDate": "2025-05",
+    "endDate": "2025-05",
+    "image": "/uploads/experience/1796421579921-2c5ac14783de2f2c.jpg",
+    "description": "Bertugas dalam bidang media dan informasi serta membantu publikasi, dokumentasi, dan penyebaran informasi kegiatan Sistem Informasi Festival.",
+    "current": true
+  },
+  {
+    "id": "experience-70c18bf7-7164-44ba-a693-9077fb462848",
+    "order": 2,
+    "enabled": true,
+    "category": "organization",
+    "company": "Senat Mahasiswa Fakultas Sains dan Teknologi",
+    "position": "Ketua KPUM-M Pilmawa DEMA FST 2025",
+    "location": "UIN Sulthan Thaha Saifuddin Jambi",
+    "startDate": "2025-07",
+    "endDate": "2025-07",
+    "image": "/uploads/experience/1796422191638-5c85e8d824be6455.jpg",
+    "description": "Ketua KPUM-M Pilmawa DEMA FST 2025 | Senat Mahasiswa Fakultas Sains dan Teknologi",
+    "current": true
+  },
+  {
+    "id": "experience-843fa422-24b9-4cf9-ab33-50844f097202",
+    "order": 3,
+    "enabled": true,
+    "category": "organization",
+    "company": "Senat Mahasiswa Fakultas Sains dan Teknologi",
+    "position": "Ketua Senat Mahasiswa",
+    "location": "UIN Sulthan Thaha Saifuddin Jambi",
+    "startDate": "2026-09",
+    "endDate": "2026-09",
+    "image": "/uploads/experience/1796422405724-95477a6d2e564d59.jpg",
+    "description": "Kata sambutan sekaligus pembacaan SK kepengurusan Dewan Eksekutif Mahasiswa FST 2026 - 2027",
+    "current": true
+  },
+  {
+    "id": "experience-378ef463-aeff-4187-9958-7ca56899dba8",
+    "order": 4,
+    "enabled": true,
+    "category": "internship",
+    "company": "Dinas Kependudukan dan Pencatatan Sipil",
+    "position": "Peserta Magang",
+    "location": "Kota Jambi, Jambi",
+    "startDate": "2026-02",
+    "endDate": "2026-06",
+    "image": "/uploads/experience/1796422888829-7998415f0c86e592.jpeg",
+    "description": "Seminar Hasil Magang",
+    "current": true
+  }
+]

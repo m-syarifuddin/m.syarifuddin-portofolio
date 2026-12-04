@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Portofolio</title><link rel="stylesheet" href="/admin/assets/admin.css?v=4">
+</head>
+<body>
+  <div id="login-view" class="login-view">
+    <form id="login-form" class="login-card">
+      <h1>Admin Portofolio</h1><p>Masuk untuk mengelola konten website</p>
+      <label>Nama pengguna<input name="username" autocomplete="username" required></label>
+      <label>Kata sandi<input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Masuk</button><div id="login-error" class="error"></div>
+    </form>
+  </div>
+  <div id="app-view" class="app" hidden>
+    <aside class="sidebar"><div class="brand"><span class="brand-mark">P</span> CMS Portofolio</div>
+      <div class="nav-caption">Menu</div>
+      <nav>
+        <button data-page="dashboard" class="active"><span class="nav-icon">⌂</span> Dashboard</button>
+        <button data-page="profile"><span class="nav-icon">◉</span> Profil</button>
+        <button data-page="skills"><span class="nav-icon">✳</span> Keahlian</button>
+        <button data-page="education"><span class="nav-icon">▤</span> Pendidikan</button>
+        <button data-page="projects"><span class="nav-icon">▣</span> Proyek</button>
+        <button data-page="experience"><span class="nav-icon">◷</span> Pengalaman</button>
+        <button data-page="contact"><span class="nav-icon">✉</span> Kontak</button>
+        <button data-page="settings"><span class="nav-icon">⚙</span> Pengaturan Website</button>
+        <button data-page="backup"><span class="nav-icon">⇧</span> Cadangan & Pemulihan</button>
+      </nav>
+      <div class="sidebar-footer">Pengelola konten portofolio</div>
+    </aside>
+    <main><header><button id="menu-toggle">☰</button><strong id="page-title" class="header-title">Dasbor</strong><div class="header-right"><span class="admin-label">Masuk sebagai admin</span><button id="logout">Keluar</button></div></header><section id="content"></section></main>
+  </div>
+  <script src="/admin/assets/admin.js?v=4"></script>
+</body>
+</html>
