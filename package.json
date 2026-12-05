@@ -2,7 +2,7 @@
   "name": "portofolio-syarif-developer-main",
   "version": "1.0.0",
   "description": "Portfolio website built using HTML5, CSS3, JavaScript, and jQuery.",
-  "main": "index.js",
+  "main": "api/server.js",
   "engines": {
     "node": ">=22.0.0"
   },

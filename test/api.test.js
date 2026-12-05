@@ -23,7 +23,7 @@ process.env.SUPABASE_URL = "";
 process.env.SUPABASE_SERVICE_ROLE_KEY = "";
 process.env.SUPABASE_ANON_KEY = "";
 
-const app = require("../api/server");
+const app = require("../api/[...path]");
 const server = app.listen(0);
 const serverReady = new Promise(resolve => server.once("listening", resolve));
 async function getOrigin() {
