@@ -1,0 +1,114 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { after, test } = require("node:test");
+
+const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "portfolio-api-test-"));
+fs.writeFileSync(path.join(dataDir, "profile.json"), JSON.stringify({ name: "Test Portfolio" }));
+fs.writeFileSync(path.join(dataDir, "skills.json"), "[]");
+fs.writeFileSync(path.join(dataDir, "education.json"), "[]");
+fs.writeFileSync(path.join(dataDir, "projects.json"), "[]");
+fs.writeFileSync(path.join(dataDir, "experience.json"), "[]");
+fs.writeFileSync(path.join(dataDir, "contact.json"), JSON.stringify({ email: "test@example.com", messages: [] }));
+fs.writeFileSync(path.join(dataDir, "settings.json"), JSON.stringify({ title: "Test" }));
+
+process.env.NODE_ENV = "test";
+process.env.PORTFOLIO_DATA_DIR = dataDir;
+process.env.SESSION_SECRET = "test-session-secret";
+process.env.ADMIN_USERNAME = "test-admin";
+process.env.ADMIN_PASSWORD = "test-password";
+process.env.ADMIN_PASSWORD_HASH = "";
+process.env.SUPABASE_URL = "";
+process.env.SUPABASE_SERVICE_ROLE_KEY = "";
+process.env.SUPABASE_ANON_KEY = "";
+
+const app = require("../api/server");
+const server = app.listen(0);
+const serverReady = new Promise(resolve => server.once("listening", resolve));
+async function getOrigin() {
+  await serverReady;
+  return `http://127.0.0.1:${server.address().port}`;
+}
+
+after(async () => {
+  await serverReady;
+  await new Promise(resolve => server.close(resolve));
+  fs.rmSync(dataDir, { recursive: true, force: true });
+});
+
+test("public data, login, CSRF, protected writes, and logout keep working", async () => {
+  const origin = await getOrigin();
+  const publicResponse = await fetch(`${origin}/api/profile`);
+  assert.equal(publicResponse.status, 200);
+  assert.deepEqual(await publicResponse.json(), { name: "Test Portfolio" });
+
+  const blockedWrite = await fetch(`${origin}/api/profile`, {
+    method: "PUT",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ name: "Should not save" })
+  });
+  assert.equal(blockedWrite.status, 401);
+
+  const loginResponse = await fetch(`${origin}/api/auth/login`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ username: "test-admin", password: "test-password" })
+  });
+  assert.equal(loginResponse.status, 200);
+  const login = await loginResponse.json();
+  const cookie = loginResponse.headers.get("set-cookie").split(";")[0];
+  assert.match(login.csrfToken, /^[a-f0-9]{64}$/);
+
+  const csrfResponse = await fetch(`${origin}/api/csrf`, { headers: { cookie } });
+  assert.equal(csrfResponse.status, 200);
+  assert.equal((await csrfResponse.json()).csrfToken, login.csrfToken);
+
+  const csrfBlockedWrite = await fetch(`${origin}/api/profile`, {
+    method: "PUT",
+    headers: { cookie, "content-type": "application/json" },
+    body: JSON.stringify({ name: "Should not save" })
+  });
+  assert.equal(csrfBlockedWrite.status, 403);
+
+  const savedResponse = await fetch(`${origin}/api/profile`, {
+    method: "PUT",
+    headers: { cookie, "content-type": "application/json", "x-csrf-token": login.csrfToken },
+    body: JSON.stringify({ name: "Saved Portfolio" })
+  });
+  assert.equal(savedResponse.status, 200);
+  assert.deepEqual(await savedResponse.json(), { name: "Saved Portfolio" });
+
+  const logoutResponse = await fetch(`${origin}/api/auth/logout`, {
+    method: "POST",
+    headers: { cookie, "x-csrf-token": login.csrfToken }
+  });
+  assert.equal(logoutResponse.status, 200);
+  assert.match(logoutResponse.headers.get("set-cookie"), /Expires=Thu, 01 Jan 1970/i);
+});
+
+test("upload validation accepts image metadata and rejects SVG", async () => {
+  const origin = await getOrigin();
+  const loginResponse = await fetch(`${origin}/api/auth/login`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ username: "test-admin", password: "test-password" })
+  });
+  const login = await loginResponse.json();
+  const cookie = loginResponse.headers.get("set-cookie").split(";")[0];
+
+  const accepted = await fetch(`${origin}/api/upload/experience`, {
+    method: "POST",
+    headers: { cookie, "x-csrf-token": login.csrfToken, "content-type": "application/json" },
+    body: JSON.stringify({ originalName: "photo.avif", mimeType: "image/avif" })
+  });
+  assert.equal(accepted.status, 200);
+  assert.deepEqual(await accepted.json(), { directUpload: false });
+
+  const rejected = await fetch(`${origin}/api/upload/experience`, {
+    method: "POST",
+    headers: { cookie, "x-csrf-token": login.csrfToken, "content-type": "application/json" },
+    body: JSON.stringify({ originalName: "photo.svg", mimeType: "image/png" })
+  });
+  assert.equal(rejected.status, 400);
+});

@@ -40,9 +40,30 @@ function wireUploads(container){
     const file=input.files[0];if(!file)return;
     const status=input.parentElement.querySelector("[data-upload-status]");
     status.textContent=`Mengunggah ${file.name}...`;
-    const formData=new FormData();formData.append("file",file);
     try{
-      const result=await api(`/api/upload/${input.dataset.uploadCategory}`,{method:"POST",body:formData});
+      const uploadInfo=await api(`/api/upload/${input.dataset.uploadCategory}`,{
+        method:"POST",
+        body:JSON.stringify({originalName:file.name,mimeType:file.type})
+      });
+      let result=uploadInfo;
+      if(uploadInfo.directUpload){
+        const response=await fetch(uploadInfo.signedUrl,{
+          method:"PUT",
+          credentials:"omit",
+          headers:{
+            apikey:uploadInfo.publicKey,
+            authorization:`Bearer ${uploadInfo.publicKey}`,
+            "cache-control":"max-age=3600",
+            "content-type":file.type
+          },
+          body:file
+        });
+        const responseBody=await response.json().catch(()=>({}));
+        if(!response.ok)throw new Error(responseBody.message||responseBody.error||"Upload ke penyimpanan gagal");
+      }else{
+        const formData=new FormData();formData.append("file",file);
+        result=await api(`/api/upload/${input.dataset.uploadCategory}`,{method:"POST",body:formData});
+      }
       const target=input.form.elements.namedItem(input.dataset.uploadFor);
       target.value=result.url;
       target.dispatchEvent(new Event("input",{bubbles:true}));

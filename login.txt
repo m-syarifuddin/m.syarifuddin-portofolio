@@ -1,2 +1,0 @@
-"akun admin"
-"password syarifdeveloper"
