@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "index.js": {
+    "api/server.js": {
       "includeFiles": "{index.html,404.html,skills.json,admin/**,assets/**,projects/**,experience/**}"
     }
   }
