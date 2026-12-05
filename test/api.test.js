@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const { createServer } = require("node:http");
 const os = require("node:os");
 const path = require("node:path");
 const { after, test } = require("node:test");
@@ -23,8 +24,8 @@ process.env.SUPABASE_URL = "";
 process.env.SUPABASE_SERVICE_ROLE_KEY = "";
 process.env.SUPABASE_ANON_KEY = "";
 
-const app = require("../api/[...path]");
-const server = app.listen(0);
+const handler = require("../api/index");
+const server = createServer(handler).listen(0);
 const serverReady = new Promise(resolve => server.once("listening", resolve));
 async function getOrigin() {
   await serverReady;
@@ -85,6 +86,15 @@ test("public data, login, CSRF, protected writes, and logout keep working", asyn
   });
   assert.equal(logoutResponse.status, 200);
   assert.match(logoutResponse.headers.get("set-cookie"), /Expires=Thu, 01 Jan 1970/i);
+});
+
+test("Vercel rewrite restores the original API path and query", async () => {
+  const origin = await getOrigin();
+  const response = await fetch(
+    `${origin}/api/index?__vercel_path=%2Fapi%2Fauth%2Fsession&source=test`
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { authenticated: false, username: null });
 });
 
 test("upload validation accepts image metadata and rejects SVG", async () => {

@@ -43,7 +43,7 @@ Gunakan Node.js 22 atau yang lebih baru.
 
    Jalankan impor setelah migration SQL dan konfigurasi Supabase selesai. Pastikan file lokal di `uploads/` masih tersedia.
 5. Push proyek ke GitHub, lalu import repository tersebut ke Vercel. Tambahkan variabel Supabase dan `SESSION_SECRET` di **Vercel Project Settings → Environment Variables**. Buat `ADMIN_USERNAME` dan `ADMIN_PASSWORD_HASH` menggunakan `npm run setup-admin`, lalu salin nilainya dari `.env` lokal ke Vercel.
-6. File `api/[...path].js` meneruskan semua endpoint `/api/*` ke Express. Pastikan **Root Directory** Vercel menunjuk ke root repository dan **Output Directory** tidak diarahkan ke folder statis lain. Deploy ulang commit terbaru, lalu cek halaman utama, `/admin`, dan proses login.
+6. File `api/index.js` dan rewrite di `vercel.json` meneruskan semua endpoint `/api/*` ke Express. Pastikan **Framework Preset** Vercel adalah **Other**, **Root Directory** menunjuk ke root repository, dan **Output Directory** tidak diarahkan ke folder statis lain. Deploy ulang commit terbaru, lalu cek halaman utama, `/admin`, dan proses login.
 
 Jangan commit `.env` atau `login.txt`. Keduanya pernah tercatat dalam riwayat Git proyek ini; jika repo pernah dipush, buat ulang password admin dan `SESSION_SECRET` sebelum deploy. Menghapus file dari commit terbaru tidak menghapusnya dari riwayat lama. Paket gratis Supabase memiliki kuota database dan file; ukuran upload juga tetap dibatasi oleh paket Supabase.
 
