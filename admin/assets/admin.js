@@ -32,13 +32,32 @@ document.querySelectorAll("[data-page]").forEach(button=>button.addEventListener
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function uploadPicker(target,category,value="",kind="image"){
   const accept=kind==="document"?".pdf,application/pdf":"image/*";
-  const preview=kind==="image"&&value?`<img class="upload-preview" src="${escapeHtml(value)}" alt="Pratinjau">`:"";
-  return `<div class="file-picker"><input type="file" accept="${accept}" data-upload-for="${target}" data-upload-category="${category}" data-upload-kind="${kind}"><small data-upload-status>${kind==="document"?"Pilih file PDF":"Pilih gambar"}${preview}</small></div>`;
+  const preview=kind==="image"?`<div class="upload-preview-wrap"><span>Pratinjau gambar</span><img class="upload-preview" data-image-preview-for="${target}" src="${escapeHtml(value)}" alt="Pratinjau gambar"${value?"":" hidden"}></div>`:"";
+  return `<div class="file-picker"><input type="file" accept="${accept}" data-upload-for="${target}" data-upload-category="${category}" data-upload-kind="${kind}"><small data-upload-status>${kind==="document"?"Pilih file PDF":"Pilih gambar"}</small></div>${preview}`;
 }
 function wireUploads(container){
+  const previews=new Map([...container.querySelectorAll("[data-image-preview-for]")].map(preview=>[preview.dataset.imagePreviewFor,preview]));
+  const setPreview=(target,url)=>{
+    const preview=previews.get(target);
+    if(!preview)return;
+    if(!url){preview.removeAttribute("src");preview.hidden=true;return}
+    preview.src=url;preview.hidden=false;
+  };
+  previews.forEach((preview,target)=>{
+    const field=container.elements.namedItem(target);
+    if(field)field.addEventListener("input",()=>setPreview(target,field.value.trim()));
+    preview.addEventListener("error",()=>{preview.hidden=true});
+    preview.addEventListener("load",()=>{preview.hidden=false});
+  });
   container.querySelectorAll("[data-upload-for]").forEach(input=>input.addEventListener("change",async()=>{
     const file=input.files[0];if(!file)return;
     const status=input.parentElement.querySelector("[data-upload-status]");
+    const target=input.form.elements.namedItem(input.dataset.uploadFor);
+    let localPreviewUrl="";
+    if(input.dataset.uploadKind==="image"){
+      localPreviewUrl=URL.createObjectURL(file);
+      setPreview(input.dataset.uploadFor,localPreviewUrl);
+    }
     status.textContent=`Mengunggah ${file.name}...`;
     try{
       const uploadInfo=await api(`/api/upload/${input.dataset.uploadCategory}`,{
@@ -64,15 +83,18 @@ function wireUploads(container){
         const formData=new FormData();formData.append("file",file);
         result=await api(`/api/upload/${input.dataset.uploadCategory}`,{method:"POST",body:formData});
       }
-      const target=input.form.elements.namedItem(input.dataset.uploadFor);
       target.value=result.url;
       target.dispatchEvent(new Event("input",{bubbles:true}));
       status.textContent=`Berhasil diunggah: ${file.name}`;
       if(input.dataset.uploadKind==="image"){
-        const preview=document.createElement("img");preview.className="upload-preview";preview.alt="Pratinjau";preview.src=result.url;
-        status.appendChild(preview);
+        URL.revokeObjectURL(localPreviewUrl);
+        setPreview(input.dataset.uploadFor,result.url);
       }
-    }catch(error){status.textContent=error.message;input.value=""}
+    }catch(error){
+      if(localPreviewUrl)URL.revokeObjectURL(localPreviewUrl);
+      setPreview(input.dataset.uploadFor,target.value.trim());
+      status.textContent=error.message;input.value="";
+    }
   }));
 }
 async function openPage(page){

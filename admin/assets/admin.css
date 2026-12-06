@@ -97,7 +97,9 @@ header button:hover { border-color: #c7cce0; background: #f8f8ff; }
 .file-picker input[type="file"] { width: auto; max-width: 100%; margin: 0; padding: 7px; border: 1px dashed #cfd5e2; border-radius: 8px; background: #fafbfe; font-size: 12px; }
 .file-picker input[type="file"]::file-selector-button { margin-right: 9px; padding: 6px 9px; border: 0; border-radius: 6px; background: var(--blue-soft); color: var(--blue); cursor: pointer; }
 .file-picker small { color: var(--muted); font-size: 11px; }
-.upload-preview { display: block; width: 52px; height: 52px; margin-top: 7px; border: 1px solid var(--line); border-radius: 8px; object-fit: cover; }
+.upload-preview-wrap { margin-top: 10px; }
+.upload-preview-wrap span { display: block; margin-bottom: 5px; color: var(--muted); font-size: 11px; }
+.upload-preview { display: block; width: 180px; height: 130px; border: 1px solid var(--line); border-radius: 8px; background: #f8f9fc; object-fit: contain; }
 
 @media (max-width: 920px) {
   .sidebar { width: 220px; }
