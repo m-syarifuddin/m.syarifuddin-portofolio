@@ -45,7 +45,7 @@ function showProjects(projects) {
     let projectsContainer = document.querySelector(".work .box-container");
     let projectsHTML = "";
     projects.filter(project => project.enabled !== false).sort((a, b) => (a.order || 0) - (b.order || 0)).forEach(project => {
-        const image = project.image && (project.image.startsWith("/uploads/") || project.image.startsWith("/assets/"))
+        const image = project.image && (/^https?:\/\//i.test(project.image) || project.image.startsWith("/uploads/") || project.image.startsWith("/assets/"))
             ? project.image
             : `/assets/images/projects/${project.image}.png`;
         projectsHTML += `

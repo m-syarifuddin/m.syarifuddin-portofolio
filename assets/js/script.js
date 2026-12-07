@@ -124,7 +124,7 @@ function showProjects(projects) {
     let projectsContainer = document.querySelector("#work .box-container");
     let projectHTML = "";
     projects.filter(project => project.enabled !== false).sort((a, b) => (a.order || 0) - (b.order || 0)).slice(0, 10).filter(project => project.category != "android").forEach(project => {
-        const image = project.image && project.image.startsWith("/uploads/")
+        const image = project.image && (/^https?:\/\//i.test(project.image) || project.image.startsWith("/uploads/"))
             ? project.image
             : (project.image && project.image.startsWith("/assets/")
                 ? project.image
