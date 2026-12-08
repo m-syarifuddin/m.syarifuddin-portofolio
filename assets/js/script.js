@@ -130,29 +130,23 @@ function showProjects(projects) {
                 ? project.image
                 : `/assets/images/projects/${project.image}.png`);
         projectHTML += `
-        <div class="box tilt">
-      <img draggable="false" src="${image}" alt="project" />
-      <div class="content">
-        <div class="tag">
-        <h3>${project.name}</h3>
-        </div>
-        <div class="desc">
-          <p>${project.desc}</p>
-          <div class="btns">
-            <a href="${project.links.view}" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="${project.links.code}" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
+        <article class="box">
+          <img draggable="false" src="${image}" alt="${project.name}" />
+          <div class="content">
+            <div class="tag">
+              <h3>${project.name}</h3>
+            </div>
+            <div class="desc">
+              <p>${project.desc}</p>
+              <div class="btns">
+                <a href="${project.links.view}" class="btn" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye"></i> View</a>
+                <a href="${project.links.code}" class="btn" target="_blank" rel="noopener noreferrer">Code <i class="fas fa-code"></i></a>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </div>`
+        </article>`
     });
     projectsContainer.innerHTML = projectHTML;
-
-    // <!-- tilt js effect starts -->
-    VanillaTilt.init(document.querySelectorAll(".tilt"), {
-        max: 15,
-    });
-    // <!-- tilt js effect ends -->
 
     /* ===== SCROLL REVEAL ANIMATION ===== */
     const srtop = ScrollReveal({
@@ -238,7 +232,10 @@ async function loadPortfolioContent() {
           <h3>${escapeHtml(x.degree)}</h3><p>${escapeHtml(x.institution)}</p><h4>${escapeHtml(x.startYear)}-${escapeHtml(x.endYear)} | ${escapeHtml(x.description)}</h4></div></div>`).join("");
 
         const experienceContainer = document.querySelector("#experience .timeline");
-        if (experienceContainer) experienceContainer.innerHTML = renderExperiencePreview(experience);
+        if (experienceContainer) {
+            experienceContainer.innerHTML = renderExperiencePreview(experience);
+            experienceContainer.classList.add("has-experience-gallery");
+        }
 
         const footerContact = document.querySelector(".footer .box-container .box:last-child");
         if (footerContact) {

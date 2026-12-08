@@ -339,6 +339,10 @@ header .navbar ul li a:hover{
   display: grid;
   gap: 4rem;
 }
+.experience-gallery .experience-group {
+  min-height: 0;
+  padding: 0;
+}
 .experience-group-heading {
   display: flex;
   align-items: center;
@@ -365,9 +369,14 @@ header .navbar ul li a:hover{
 .experience-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 2rem;
 }
 .experience-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 48.5rem;
   overflow: hidden;
   border: 1px solid #e8e8ef;
   border-radius: 1.2rem;
@@ -382,20 +391,27 @@ header .navbar ul li a:hover{
 .experience-image {
   display: grid;
   height: 20rem;
+  flex: 0 0 20rem;
+  overflow: hidden;
   place-items: center;
-  background: linear-gradient(135deg, #f3f1ff, #fff4dc);
+  background: #f4f3fa;
 }
 .experience-image img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  padding: 1rem;
+  object-fit: contain;
 }
 .experience-image span {
   color: #2506ad;
   font-size: 5rem;
 }
 .experience-card-body {
-  min-height: 18rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 20rem;
   padding: 1.8rem;
 }
 .experience-category {
@@ -409,11 +425,21 @@ header .navbar ul li a:hover{
   padding: .35rem .9rem;
 }
 .experience-card-body h4 {
+  display: -webkit-box;
+  min-height: 5rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   margin: 0 0 .5rem;
   color: #17172b;
   font-size: 1.8rem;
 }
 .experience-card-body h5 {
+  display: -webkit-box;
+  min-height: 4rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   margin: 0 0 1rem;
   color: #2506ad;
   font-size: 1.4rem;
@@ -421,21 +447,28 @@ header .navbar ul li a:hover{
 .experience-card-body p {
   color: #62657a;
   font-size: 1.25rem;
+  line-height: 1.5;
+  text-transform: none;
 }
 .experience-location {
   margin-top: .7rem;
 }
 .experience-description {
-  margin-top: 1.2rem;
+  display: -webkit-box;
+  max-height: 6rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  margin-top: auto;
   padding-top: 1rem;
   border-top: 1px solid #eeeef4;
 }
 @media screen and (max-width: 900px) {
   .experience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media screen and (max-width: 560px) {
+@media screen and (max-width: 640px) {
   .experience-grid { grid-template-columns: 1fr; }
-  .experience-image { height: 17rem; }
+  .experience-image { height: 17rem; flex-basis: 17rem; }
   .experience-group-heading h3 { font-size: 2rem; }
 }
 
