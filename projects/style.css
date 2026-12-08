@@ -158,12 +158,15 @@ header .navbar ul li a:hover{
 /* work section starts */
 .work{
   /* background: #010124; */
-  background: linear-gradient(to bottom, #010136, #00003a);
-  margin-top: 5rem;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(67, 45, 196, .2), transparent 46%),
+    linear-gradient(to bottom, #010136, #00003a);
+  margin-top: 0;
+  padding-top: 8rem;
 }
 .work h2{
   color: #fff;
-  padding: 1rem;
+  padding: 1rem 1rem .5rem;
 }
 .work .heading span{
   color: rgb(255, 230, 0);
@@ -171,21 +174,22 @@ header .navbar ul li a:hover{
 .work .button-group{
   display: flex;
   flex-wrap: wrap;
-  gap:1rem;
-  margin: 2rem auto;
-  width: 50%;
+  gap: 1rem;
+  margin: 2rem auto 3rem;
+  width: min(100%, 70rem);
   justify-content: center;
   align-items: center;
 }
 .work .button-group .btn{
   outline: none;
-  padding: 1rem 2rem;
-  background: transparent;
+  padding: 1rem 1.8rem;
+  background: rgba(255, 255, 255, .04);
   color: #fff;
-  border: 1px solid #fff;
-  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 999px;
   cursor: pointer;
   font-weight: 500;
+  font-size: 1.3rem;
 }
 .work .button-group .btn:hover{
   background-color: #fff;
@@ -194,91 +198,126 @@ header .navbar ul li a:hover{
 .work .button-group .btn.is-checked{
   background-color: #fff;
   color: #000;
+  border-color: #fff;
 }
 .work .box-container{
-  display: flex;
-  flex-wrap: wrap;
-  gap:1.5rem;
-  margin: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 36rem));
+  justify-content: center;
+  align-items: stretch;
+  gap: 2.4rem;
+  max-width: 116rem;
+  margin: 0 auto;
+}
+.work .box-container .grid-item{
+  min-width: 0;
 }
 .work .box-container .box{
-  flex:1 1 30rem;
-  border-radius: .5rem;
-  box-shadow: 0 .7rem 1rem rgba(0,0,0,.3);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 42rem;
+  border-radius: 1.4rem;
+  box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, .28);
   position: relative;
-  overflow:hidden;
-  height:30rem;
+  overflow: hidden;
   background: #fff;
   border: none;
 }
 .work .box-container .box img{
-  height: 100%;
-  width:100%;
-  object-fit: cover;
+  display: block;
+  width: 100%;
+  height: 22rem;
+  flex: 0 0 22rem;
+  padding: 1.2rem;
+  object-fit: contain;
+  background: #f4f3fa;
 }
 .work .box-container .box .content{
-  height: 100%;
-  width:100%;
-  position: absolute;
-  top:85%; left:0;
-  background:rgba(255, 255, 255, 0.9);
+  width: 100%;
   display: flex;
   flex-direction: column;
+  flex: 1;
+  padding: 1.6rem 1.8rem 1.8rem;
+  background: #fff;
 }
 .work .box-container .box .content .tag{
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
   align-items: center;
-  height: 4.5rem;
+  min-height: 4rem;
   width: 100%;
-  padding-left: 1rem;
-  background: #ffd900;
+  border-bottom: 1px solid #eeeaf5;
 }
 .work .box-container .box .content .tag h3{
-  font-size: 2rem;
-}
-.work .box-container .box:hover .content{
-  top: 25%;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 1.8rem;
+  line-height: 1.4;
+  color: #17142a;
 }
 .work .desc {
-  margin: 2rem;
+  margin: 1.2rem 0 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  flex: 1;
 }
 .work .desc p{
-  font-size: 1.5rem;
+  display: -webkit-box;
+  min-height: 6rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: #625e70;
+  font-size: 1.35rem;
+  line-height: 1.55;
+  text-transform: none;
 }
 .work .desc .btns{
   display: flex;
-  justify-content: space-between;
   width: 100%;
-  margin-top: 2rem;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.8rem;
 }
 .work .desc .btns .btn{
-  line-height: 0;
-  display: inline;
-  padding: 1.5rem 2.5rem;
-  border-radius: .5rem;
-  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  min-height: 4rem;
+  padding: .8rem 1.4rem;
+  border-radius: .8rem;
+  font-size: 1.3rem;
   color: #fff;
-  background: rgb(12, 12, 12);
-  margin-right: 2rem;
+  background: #2812a6;
+  flex: 1;
+  white-space: nowrap;
+}
+.work .box-container .box:hover{
+  transform: translateY(-.5rem);
+  box-shadow: 0 1.8rem 3.5rem rgba(0, 0, 0, .38);
 }
 .work .desc .btns .btn:hover{
-  background: #310ae0f5;
+  background: #4b31d1;
 }
 
-@media screen and (max-width: 450px) {
+@media screen and (max-width: 600px) {
   .work .button-group{
     width: 100%;
   }
   .work .box-container{
-    margin: 0rem;
+    grid-template-columns: min(100%, 36rem);
+    gap: 1.8rem;
   }
-  .work .box-container .grid-item .box{
-    width: 95% !important;
+  .work .box-container .box{
+    min-height: 40rem;
+  }
+  .work .box-container .box img{
+    height: 20rem;
+    flex-basis: 20rem;
   }
 }
 
