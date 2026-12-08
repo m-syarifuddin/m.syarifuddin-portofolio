@@ -33,7 +33,7 @@ const publicFiles = ["index.html", "404.html", "skills.json", "assets", "project
 for (const file of publicFiles) app.use(file === "index.html" ? "/" : `/${file}`, express.static(path.join(root, file)));
 app.use("/admin", express.static(path.join(root, "admin")));
 
-async function readJson(name) {
+async function readJson(name, { includeMessages = true } = {}) {
   if (!collections.includes(name)) throw new Error("Invalid data name");
   if (isSupabaseConfigured()) {
     const client = getSupabase();
@@ -45,6 +45,10 @@ async function readJson(name) {
       throw missing;
     }
     if (name !== "contact") return data.value;
+    if (!includeMessages) {
+      const { messages, ...contactSettings } = data.value || {};
+      return contactSettings;
+    }
     const { data: messages, error: messageError } = await client
       .from("contact_messages")
       .select("id,name,email,phone,message,created_at")
@@ -62,7 +66,12 @@ async function readJson(name) {
   }
   const file = path.join(dataDir, `${name}.json`);
   const text = await fsp.readFile(file, "utf8");
-  return JSON.parse(text);
+  const value = JSON.parse(text);
+  if (name === "contact" && !includeMessages && value && typeof value === "object" && !Array.isArray(value)) {
+    const { messages, ...contactSettings } = value;
+    return contactSettings;
+  }
+  return value;
 }
 
 async function atomicWriteJson(name, value) {
@@ -270,12 +279,27 @@ app.post("/api/contact/messages", async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+app.get("/api/contact/messages", requireAuth, async (req, res, next) => {
+  try {
+    const contact = await readJson("contact");
+    res.json(Array.isArray(contact.messages) ? contact.messages : []);
+  } catch (error) { next(error); }
+});
+
 for (const name of collections) {
   app.get(`/api/${name}`, async (req, res, next) => {
-    try { res.json(await readJson(name)); } catch (error) { next(error); }
+    try { res.json(await readJson(name, { includeMessages: name !== "contact" })); } catch (error) { next(error); }
   });
   app.put(`/api/${name}`, requireAuth, csrf, async (req, res, next) => {
-    try { await atomicWriteJson(name, req.body); res.json(req.body); } catch (error) { next(error); }
+    try {
+      let value = req.body;
+      if (name === "contact") {
+        const contact = await readJson("contact");
+        value = { ...req.body, messages: Array.isArray(contact.messages) ? contact.messages : [] };
+      }
+      await atomicWriteJson(name, value);
+      res.json(req.body);
+    } catch (error) { next(error); }
   });
 }
 

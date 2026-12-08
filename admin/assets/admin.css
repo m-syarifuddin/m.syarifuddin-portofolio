@@ -89,6 +89,26 @@ header button:hover { border-color: #c7cce0; background: #f8f8ff; }
 .form-grid button[type="submit"] { margin-top: 17px; }
 .form-grid button[type="button"] { margin-top: 17px; background: #eef0f5; color: #48536a; }
 .empty, .loading { padding: 42px; color: var(--muted); text-align: center; }
+.messages-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.messages-heading h1 { margin: 0 0 4px; font-size: 21px; letter-spacing: -.3px; }
+.messages-heading p, .messages-error p { margin: 0; color: var(--muted); }
+.messages-heading button, .messages-error button { flex: 0 0 auto; padding: 9px 13px; border: 0; border-radius: 9px; background: var(--blue); color: #fff; font-weight: 650; }
+.messages-list { display: grid; gap: 12px; }
+.message-card { padding: 20px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+.message-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.message-card h2 { margin: 0 0 6px; font-size: 16px; }
+.message-card time { flex: 0 0 auto; color: var(--muted); font-size: 12px; }
+.message-sender { display: flex; flex-wrap: wrap; gap: 5px 13px; color: var(--muted); font-size: 13px; }
+.message-sender a { color: var(--blue); text-decoration: none; }
+.message-sender a:hover { text-decoration: underline; }
+.message-content { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: #39445b; white-space: pre-wrap; overflow-wrap: anywhere; }
+.messages-empty { display: grid; justify-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+.messages-empty span { display: grid; width: 42px; height: 42px; place-items: center; margin-bottom: 5px; border-radius: 12px; background: var(--blue-soft); color: var(--blue); font-size: 20px; }
+.messages-empty strong { color: var(--text); }
+.messages-empty p { margin: 0; }
+.messages-error { color: #c62828; }
+.messages-error h2 { color: var(--text); }
+.messages-error button { margin-top: 14px; }
 .backup-card { margin-bottom: 16px; padding: 23px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
 .backup-card h2 { margin: 0 0 7px; font-size: 16px; }
 .backup-card p { margin: 0 0 16px; color: var(--muted); }
@@ -123,6 +143,8 @@ header button:hover { border-color: #c7cce0; background: #f8f8ff; }
   .stat-value { font-size: 21px; }
   .form-grid { grid-template-columns: 1fr; padding: 16px; }
   .form-grid .full { grid-column: auto; }
+  .message-card { padding: 16px; }
+  .message-card-top { flex-direction: column; gap: 8px; }
 }
 @media (max-width: 420px) {
   .cards { grid-template-columns: 1fr; }

@@ -99,9 +99,10 @@ function wireUploads(container){
 }
 async function openPage(page){
   document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  const pageTitles={dashboard:"Dasbor",profile:"Profil",skills:"Keahlian",education:"Pendidikan",projects:"Proyek",experience:"Pengalaman",contact:"Kontak",settings:"Pengaturan Website",backup:"Cadangan & Pemulihan"};
+  const pageTitles={dashboard:"Dasbor",profile:"Profil",skills:"Keahlian",education:"Pendidikan",projects:"Proyek",experience:"Pengalaman",contact:"Kontak",messages:"Pesan Masuk",settings:"Pengaturan Website",backup:"Cadangan & Pemulihan"};
   $(".sidebar").classList.remove("open");$("#page-title").textContent=pageTitles[page]||page;
   if(page==="dashboard") return dashboard();
+  if(page==="messages") return messagesPage();
   if(["profile","contact","settings"].includes(page)) return objectPage(page);
   if(page==="backup") return backupPage();
   return collectionPage(page);
@@ -117,9 +118,34 @@ async function dashboard(){
     <article class="stat-card website"><span class="stat-icon">◎</span><div><span class="stat-label">Profil website</span><b class="stat-value">${escapeHtml(data.profile.name)}</b></div></article></div>
     <div class="dashboard-bottom"><section class="panel"><h2>Tindakan cepat</h2><div class="quick-links">
       <button class="quick-link" data-shortcut="projects">＋ Tambah atau ubah proyek</button><button class="quick-link" data-shortcut="skills">✳ Kelola keahlian</button>
-      <button class="quick-link" data-shortcut="profile">◉ Edit profil</button><button class="quick-link" data-shortcut="settings">⚙ Pengaturan website</button>
+      <button class="quick-link" data-shortcut="messages">✉ Lihat pesan masuk (${data.totals.contact})</button><button class="quick-link" data-shortcut="profile">◉ Edit profil</button><button class="quick-link" data-shortcut="settings">⚙ Pengaturan website</button>
     </div></section><section class="panel"><h2>Ringkasan profil</h2><div class="profile-summary"><strong>${escapeHtml(data.profile.name)}</strong>${escapeHtml(data.profile.profession||"")}<br>${escapeHtml(data.profile.email||"")}</div></section></div>`;
   document.querySelectorAll("[data-shortcut]").forEach(button=>button.onclick=()=>openPage(button.dataset.shortcut));
+}
+async function messagesPage(){
+  $("#content").innerHTML='<div class="loading">Memuat pesan...</div>';
+  try{
+    const messages=await api("/api/contact/messages");
+    if(!Array.isArray(messages))throw new Error("Format data pesan tidak valid");
+    const sorted=[...messages].sort((a,b)=>{
+      const dateA=Date.parse(a.createdAt||a.created_at||"")||0;
+      const dateB=Date.parse(b.createdAt||b.created_at||"")||0;
+      return dateB-dateA;
+    });
+    const cards=sorted.map(message=>{
+      const receivedAt=message.createdAt||message.created_at||"";
+      const receivedDate=new Date(receivedAt);
+      const dateLabel=receivedAt&&!Number.isNaN(receivedDate.getTime())
+        ?receivedDate.toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"})
+        :"Waktu tidak tersedia";
+      const email=String(message.email||"");
+      return `<article class="message-card"><div class="message-card-top"><div><h2>${escapeHtml(message.name||"Tanpa nama")}</h2><div class="message-sender">${email?`<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`:"<span>Email tidak tersedia</span>"}${message.phone?`<span>${escapeHtml(message.phone)}</span>`:""}</div></div><time datetime="${escapeHtml(receivedAt)}">${escapeHtml(dateLabel)}</time></div><p class="message-content">${escapeHtml(message.message||"")}</p></article>`;
+    }).join("");
+    $("#content").innerHTML=`<div class="messages-heading"><div><h1>Pesan dari pengunjung</h1><p>${sorted.length} pesan diterima melalui formulir kontak.</p></div><button id="refresh-messages" type="button">Muat ulang</button></div>${cards?`<div class="messages-list">${cards}</div>`:'<div class="panel empty messages-empty"><span>✉</span><strong>Belum ada pesan masuk</strong><p>Pesan dari formulir kontak akan muncul di sini.</p></div>'}`;
+  }catch(error){
+    $("#content").innerHTML=`<div class="panel messages-error"><h2>Pesan gagal dimuat</h2><p>${escapeHtml(error.message)}</p><button id="refresh-messages" type="button">Coba lagi</button></div>`;
+  }
+  $("#refresh-messages").onclick=()=>messagesPage();
 }
 const fields={
   profile:[["name","Nama"],["shortName","Nama singkat"],["profession","Profesi"],["description","Deskripsi"],["photo","Foto"],["heroImage","Gambar utama"],["email","Email"],["phone","Telepon"],["location","Lokasi"],["resume","CV / Resume"],["socialLinkedin","LinkedIn"],["socialGithub","GitHub"],["socialTwitter","Twitter / X"],["socialTelegram","Telegram"],["socialInstagram","Instagram"],["socialDev","Dev.to"]],

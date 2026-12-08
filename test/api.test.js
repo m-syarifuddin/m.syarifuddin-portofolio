@@ -11,7 +11,17 @@ fs.writeFileSync(path.join(dataDir, "skills.json"), "[]");
 fs.writeFileSync(path.join(dataDir, "education.json"), "[]");
 fs.writeFileSync(path.join(dataDir, "projects.json"), "[]");
 fs.writeFileSync(path.join(dataDir, "experience.json"), "[]");
-fs.writeFileSync(path.join(dataDir, "contact.json"), JSON.stringify({ email: "test@example.com", messages: [] }));
+fs.writeFileSync(path.join(dataDir, "contact.json"), JSON.stringify({
+  email: "test@example.com",
+  messages: [{
+    id: "existing-message",
+    name: "Previous Visitor",
+    email: "previous@example.com",
+    phone: "",
+    message: "Existing contact message",
+    createdAt: "2025-01-01T10:00:00.000Z"
+  }]
+}));
 fs.writeFileSync(path.join(dataDir, "settings.json"), JSON.stringify({ title: "Test" }));
 
 process.env.NODE_ENV = "test";
@@ -86,6 +96,58 @@ test("public data, login, CSRF, protected writes, and logout keep working", asyn
   });
   assert.equal(logoutResponse.status, 200);
   assert.match(logoutResponse.headers.get("set-cookie"), /Expires=Thu, 01 Jan 1970/i);
+});
+
+test("contact messages stay private and are available to authenticated admins", async () => {
+  const origin = await getOrigin();
+  const publicContactResponse = await fetch(`${origin}/api/contact`);
+  assert.equal(publicContactResponse.status, 200);
+  assert.deepEqual(await publicContactResponse.json(), { email: "test@example.com" });
+
+  const blockedMessages = await fetch(`${origin}/api/contact/messages`);
+  assert.equal(blockedMessages.status, 401);
+
+  const submitResponse = await fetch(`${origin}/api/contact/messages`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      name: "New Visitor",
+      email: "new@example.com",
+      phone: "08123456789",
+      message: "Hello from the contact form"
+    })
+  });
+  assert.equal(submitResponse.status, 201);
+
+  const loginResponse = await fetch(`${origin}/api/auth/login`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ username: "test-admin", password: "test-password" })
+  });
+  const login = await loginResponse.json();
+  const cookie = loginResponse.headers.get("set-cookie").split(";")[0];
+
+  const inboxResponse = await fetch(`${origin}/api/contact/messages`, { headers: { cookie } });
+  assert.equal(inboxResponse.status, 200);
+  const messages = await inboxResponse.json();
+  assert.equal(messages.length, 2);
+  assert.deepEqual(messages.map(message => message.name).sort(), ["New Visitor", "Previous Visitor"]);
+
+  const contactUpdateResponse = await fetch(`${origin}/api/contact`, {
+    method: "PUT",
+    headers: { cookie, "content-type": "application/json", "x-csrf-token": login.csrfToken },
+    body: JSON.stringify({ email: "updated@example.com", phone: "123", address: "Test address" })
+  });
+  assert.equal(contactUpdateResponse.status, 200);
+
+  const updatedPublicContact = await fetch(`${origin}/api/contact`);
+  assert.deepEqual(await updatedPublicContact.json(), {
+    email: "updated@example.com",
+    phone: "123",
+    address: "Test address"
+  });
+  const inboxAfterContactUpdate = await fetch(`${origin}/api/contact/messages`, { headers: { cookie } });
+  assert.equal((await inboxAfterContactUpdate.json()).length, 2);
 });
 
 test("Vercel rewrite restores the original API path and query", async () => {
